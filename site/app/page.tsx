@@ -5,13 +5,15 @@ import { companies } from '@/data/navigation';
 import news from '@/data/news.json';
 import './home.css';
 
-// This is the iframe URL produced by OpenTrader's official Quote embed.
+// OpenTrader's ticker tape supports a static vertical layout and hiding issuer logos.
 const openTraderQuote =
   'https://demo.opentrader.markets/?view=embed#' +
   encodeURIComponent(
     JSON.stringify({
-      widget: 'quote',
-      symbol: 'NASDAQ:CURR',
+      widget: 'ticker-tape',
+      symbols: ['NASDAQ:CURR'],
+      direction: 'vertical',
+      hideLogos: true,
       theme: 'dark',
       colors: {
         background: '#0b1f2c',
@@ -29,19 +31,24 @@ function HomeQuote({ zh }: { zh: boolean }) {
   return (
     <div className="home-quote">
       <div className="home-quote-heading">
-        <img src={sitePath('/assets/logo.svg')} alt="CURRENC Group" />
-        <span className="home-quote-symbol">NASDAQ: CURR</span>
+        <span className="home-quote-company">Currenc Group Inc.</span>
+        <span className="home-quote-symbol">NASDAQ: CURR · USD</span>
       </div>
-      <div className="home-quote-widget">
-        <div className="home-quote-fallback" aria-hidden="true">
-          {unavailable}
+      <div className="home-quote-row">
+        <span className="home-quote-icon">
+          <img src={sitePath('/assets/currenc-symbol.png')} alt="" width={84} height={112} />
+        </span>
+        <div className="home-quote-widget">
+          <div className="home-quote-fallback" aria-hidden="true">
+            {unavailable}
+          </div>
+          <iframe
+            src={openTraderQuote}
+            title={zh ? 'OpenTrader 提供的 CURR 延时报价' : 'Delayed CURR quote by OpenTrader'}
+            sandbox="allow-scripts allow-same-origin"
+            referrerPolicy="no-referrer"
+          />
         </div>
-        <iframe
-          src={openTraderQuote}
-          title={zh ? 'OpenTrader 提供的 CURR 延时报价' : 'Delayed CURR quote by OpenTrader'}
-          sandbox="allow-scripts allow-same-origin"
-          referrerPolicy="no-referrer"
-        />
       </div>
       <div className="home-quote-credit">
         <span>{zh ? '延迟 15 分钟' : '15-min delay'}</span>
