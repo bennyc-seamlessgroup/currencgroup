@@ -2,7 +2,7 @@
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, '') || '';
 
 export function sitePath(path: string): string {
-  if (!basePath || !path.startsWith('/') || path.startsWith('//')) return path;
+  if (!path.startsWith('/') || path.startsWith('//')) return path;
   if (path === '/') return `${basePath}/`;
   const match = path.match(/^([^?#]+)(.*)$/);
   if (!match) return `${basePath}${path}`;
