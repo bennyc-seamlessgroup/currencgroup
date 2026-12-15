@@ -5,64 +5,44 @@ import { companies } from '@/data/navigation';
 import news from '@/data/news.json';
 import './home.css';
 
-// The horizontal ticker shows the symbol and quote without the instrument name.
-const openTraderQuote =
-  'https://demo.opentrader.markets/?view=embed#' +
-  encodeURIComponent(
-    JSON.stringify({
-      widget: 'ticker-tape',
-      symbols: ['NASDAQ:CURR'],
-      direction: 'horizontal',
-      hideLogos: true,
-      theme: 'dark',
-      colors: {
-        background: '#0b1f2c',
-        text: '#f3fbff',
-        accent: '#a2eade',
-        up: '#8ee7b8',
-        down: '#ffa9b4',
-      },
-    }),
-  );
+// Keep the provider's script isolated from the investor site.
+const quoteWidgetSrc = (zh: boolean) => `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://www.quotelinks.com/widgets/stockcard.js; style-src 'unsafe-inline'; connect-src https://widgets.quotelinks.com; img-src https://www.quotelinks.com; base-uri 'none'; form-action 'none'">
+  <style>
+    body { margin: 0; color: #e4f1f6; font: 16px/1.5 system-ui, sans-serif; }
+    a { color: #b0d7e6; }
+  </style>
+</head>
+<body>
+  <div class="ql-stockcard" data-symbol="CURR" data-size="compact" data-theme="dark">
+    <p lang="${zh ? 'zh-Hans' : 'en'}">${zh ? '暂无报价' : 'Quote unavailable'}</p>
+    <a href="https://www.quotelinks.com/stocks/curr.html" target="_blank" rel="noopener">CURR stock quote</a> by
+    <a href="https://www.quotelinks.com/" target="_blank" rel="noopener">Quotelinks</a>
+  </div>
+  <script src="https://www.quotelinks.com/widgets/stockcard.js" async></script>
+</body>
+</html>`;
 
 function HomeQuote({ zh }: { zh: boolean }) {
-  const unavailable = zh ? '暂无报价' : 'Quote unavailable';
-
   return (
     <div className="home-quote">
-      <div className="home-quote-heading">
-        <span className="home-quote-icon">
-          <img src={sitePath('/assets/currenc-symbol.png')} alt="CURRENC Group" width={84} height={112} />
-        </span>
-        <span className="home-quote-symbol">NASDAQ · USD</span>
-      </div>
-      <div className="home-quote-widget">
-        <div className="home-quote-fallback" aria-hidden="true">
-          {unavailable}
-        </div>
-        <iframe
-          src={openTraderQuote}
-          title={zh ? 'OpenTrader 提供的 CURR 延时报价' : 'Delayed CURR quote by OpenTrader'}
-          sandbox="allow-scripts allow-same-origin"
-          referrerPolicy="no-referrer"
-        />
-      </div>
-      <div className="home-quote-credit">
-        <span>{zh ? '延迟 15 分钟' : '15-min delay'}</span>
-        <span aria-hidden="true"> · </span>
-        <a
-          href="https://opentrader.markets/"
-          target="_blank"
-          rel="noreferrer"
-          aria-label={zh ? 'OpenTrader（报价来源）' : 'OpenTrader, quote source'}
-        >
-          OpenTrader
+      <iframe
+        srcDoc={quoteWidgetSrc(zh)}
+        title={zh ? '纳斯达克 CURR 延时报价' : 'Delayed NASDAQ: CURR quote'}
+        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+        referrerPolicy="no-referrer"
+      />
+      <div className="home-quote-footer">
+        <span>{zh ? '延时报价 · 美元' : 'Delayed quote · USD'}</span>
+        <a className="home-quote-stock" href={sitePath(zh ? '/zh/stock' : '/stock')}>
+          {zh ? '股票信息' : 'Stock Info'}
+          <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
-      <a className="home-quote-stock" href={sitePath(zh ? '/zh/stock' : '/stock')}>
-        {zh ? '股票信息' : 'Stock Info'}
-        <ArrowUpRight size={16} aria-hidden="true" />
-      </a>
     </div>
   );
 }
