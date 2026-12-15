@@ -41,9 +41,15 @@ function HomeQuote({ zh }: { zh: boolean }) {
         />
       </div>
       <div className="home-quote-credit">
-        <span>{zh ? '报价延迟 15 分钟' : 'Quotes delayed 15 minutes'}</span>
-        <a href="https://opentrader.markets/" target="_blank" rel="noreferrer">
-          {zh ? '来源：OpenTrader' : 'Quotes by OpenTrader'}
+        <span>{zh ? '延迟 15 分钟' : '15-min delay'}</span>
+        <span aria-hidden="true"> · </span>
+        <a
+          href="https://opentrader.markets/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label={zh ? 'OpenTrader（报价来源）' : 'OpenTrader, quote source'}
+        >
+          OpenTrader
         </a>
       </div>
       <a className="home-quote-stock" href={sitePath(zh ? '/zh/stock' : '/stock')}>

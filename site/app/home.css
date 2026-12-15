@@ -27,12 +27,15 @@
 .home-quote {
   display: grid;
   grid-template-columns: minmax(0, 370px) 1fr auto;
-  gap: 28px;
+  grid-template-areas:
+    "widget . stock"
+    "credit . stock";
+  gap: 0 16px;
   align-items: center;
   min-height: 90px;
   padding-block: 8px;
 }
-.home-quote-widget { position: relative; min-width: 0; }
+.home-quote-widget { grid-area: widget; position: relative; min-width: 0; }
 .home-quote-widget iframe { position: relative; display: block; width: 100%; height: 72px; border: 0; }
 .home-quote-fallback {
   position: absolute;
@@ -45,14 +48,15 @@
   font-size: .875rem;
 }
 .home-quote-credit {
-  display: grid;
-  gap: 4px;
-  padding-left: 28px;
-  border-left: 1px solid #8eb3c3;
-  font-size: .875rem;
+  grid-area: credit;
+  padding-inline: 12px;
+  color: #3b525d;
+  font-size: .75rem;
+  line-height: 1.5;
 }
-.home-quote-credit a { width: fit-content; text-decoration: underline; text-underline-offset: 3px; }
+.home-quote-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .home-quote-stock {
+  grid-area: stock;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -142,9 +146,15 @@
   .home-page .hero-copy h1 { font-size: clamp(3.3rem, 12.5vw, 5.5rem); margin-bottom: 26px; }
   .home-page .hero-copy p { max-width: 460px; font-size: 1.0625rem; }
   .home-hero-media { height: 260px; border-bottom-left-radius: 0; border-top-left-radius: 72px; margin-left: 24px; }
-  .home-quote { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding-bottom: 16px; }
-  .home-quote-widget { grid-column: 1 / -1; }
-  .home-quote-credit { padding-left: 0; border: 0; }
+  .home-quote {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "widget widget"
+      "credit stock";
+    gap: 4px 12px;
+    padding-bottom: 16px;
+  }
+  .home-quote-credit { padding-inline: 0; }
   .home-page .overview { grid-template-columns: 1fr; gap: 12px; }
   .home-overview-heading h2 { max-width: none; }
   .home-page .overview p:first-child { font-size: 1.125rem; }
