@@ -1,9 +1,59 @@
 import { sitePath } from '@/lib/site-path';
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
-import { Header, Footer, Quote } from './shell';
+import { Header, Footer } from './shell';
 import { companies } from '@/data/navigation';
 import news from '@/data/news.json';
 import './home.css';
+
+// This is the iframe URL produced by OpenTrader's official Quote embed.
+const openTraderQuote =
+  'https://demo.opentrader.markets/?view=embed#' +
+  encodeURIComponent(
+    JSON.stringify({
+      widget: 'quote',
+      symbol: 'NASDAQ:CURR',
+      theme: 'light',
+      colors: {
+        background: '#b9d9e6',
+        text: '#193742',
+        accent: '#193742',
+        up: '#13583c',
+        down: '#8b2838',
+      },
+    }),
+  );
+
+function HomeQuote({ zh }: { zh: boolean }) {
+  const unavailable = zh ? '暂无报价' : 'Quote unavailable';
+
+  return (
+    <div className="home-quote">
+      <div className="home-quote-widget">
+        <div className="home-quote-fallback" aria-hidden="true">
+          <span>NASDAQ: CURR</span>
+          <span>{unavailable}</span>
+        </div>
+        <iframe
+          src={openTraderQuote}
+          title={zh ? 'OpenTrader 提供的 CURR 延时报价' : 'Delayed CURR quote by OpenTrader'}
+          sandbox="allow-scripts allow-same-origin"
+          referrerPolicy="no-referrer"
+        />
+      </div>
+      <div className="home-quote-credit">
+        <span>{zh ? '报价延迟 15 分钟' : 'Quotes delayed 15 minutes'}</span>
+        <a href="https://opentrader.markets/" target="_blank" rel="noreferrer">
+          {zh ? '来源：OpenTrader' : 'Quotes by OpenTrader'}
+        </a>
+      </div>
+      <a className="home-quote-stock" href={sitePath(zh ? '/zh/stock' : '/stock')}>
+        {zh ? '股票信息' : 'Stock Info'}
+        <ArrowUpRight size={16} aria-hidden="true" />
+      </a>
+    </div>
+  );
+}
+
 export function Home({ zh = false }: { zh?: boolean }) {
   return (
     <div className="home-site">
@@ -37,7 +87,11 @@ export function Home({ zh = false }: { zh?: boolean }) {
               <img src={sitePath('/assets/stock-manhattan-blue-hour.jpg')} alt="" fetchPriority="high" />
             </div>
           </div>
-          <div className="home-market"><div className="wrap"><Quote /></div></div>
+          <div className="home-market">
+            <div className="wrap">
+              <HomeQuote zh={zh} />
+            </div>
+          </div>
         </section>
         <section className="wrap overview section">
           <div className="home-overview-heading">

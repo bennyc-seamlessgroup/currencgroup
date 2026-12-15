@@ -312,20 +312,3 @@ export function Footer({ zh = false }: { zh?: boolean }) {
     </footer>
   );
 }
-export function Quote() {
-  return (
-    <div className="quote">
-      <div>
-        <span>NASDAQ: CURR</span>
-        <strong>—</strong>
-      </div>
-      <div>
-        <span>Stock quote</span>
-        <small>Preview · market data not connected</small>
-      </div>
-      <a href={sitePath('/stock')} aria-label="View stock information">
-        <ArrowUpRight />
-      </a>
-    </div>
-  );
-}
