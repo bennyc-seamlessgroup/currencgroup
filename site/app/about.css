@@ -105,6 +105,10 @@
   object-fit: cover;
   object-position: top center;
 }
+.board-list .leader-portrait-empty {
+  aspect-ratio: 4/5;
+  background: linear-gradient(145deg, #e6eef2, #f7fafb);
+}
 .leader-copy h2 {
   font-size: 1.875rem;
   line-height: 1.2;

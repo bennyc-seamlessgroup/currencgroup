@@ -31,13 +31,13 @@ const bios = [
   `黄应和先生自业务合并完成以来一直担任Currenc的董事，并自2018年12月起担任Seamless Group Inc.的董事职务。目前还任新加坡私营企业ZWEEC Analytics Pte Ltd非执行董事长，该公司专注于保护国家水资源安全计算机视觉技术解决方案。黄先生还是美国纳斯达克上市公司Finger Motion Inc.的独立董事，该公司在中国从事移动支付和充值平台解决方案业务。黄先生同时也是新加坡零售分析公司Almazing Pte Ltd的独立董事。
 黄先生此前曾任多家上市公司独立董事，包括新加坡上市公司Mencast Holdings Ltd（2008年至2013年）和中国泰山科技集团控股有限公司（2017年至2018年），以及美国纳斯达克上市公司Alvarion Inc.（2009年至2012年）。在此之前，他还曾在淡马锡控股公司旗下全资子公司Singapore Technologies Telemedia Pte Ltd担任主管运营的执行副总裁达五年。黄先生还曾担任新加坡交易所上市公司Keppel Telecommunications & Transportation Ltd (Keppel T&T)的常务董事，该公司是Keppel集团旗下公司。
 黄先生早年曾在新加坡共和国武装部队担任职业军官，自1973年起加入新加坡共和国武装部队并获得奖学金前往英国接受军官培训，先后就读于桑德赫斯特皇家军事学院（Royal Military Academy, Sandhurst）和英国皇家军事科学学院（Royal Military College of Science, Shrivenham），并于1977年在此获得电信系统工程荣誉学士学位。在1990年9月投入私营商业前，黄先生曾担任新加坡共和国武装部队讯号长（Chief Signal Officer）。`,
-  `Eric Weinstein先生自2021年3月起担任Currenc的董事，并自2021年3月至业务合并完成前担任INFINT董事会主席。Weinstein先生曾任多户型投资公司Greywood, LLC董事总经理。加入Greywood之前，Weinstein先生曾担任路博迈集团董事总经理，期间担任路博迈投资风险委员会成员、以及路博迈另类投资管理之投资委员会成员，还担任路博迈对冲基金解决方案主席。
-路博迈集团的前身是雷曼兄弟资产管理部门。Weinstein先生在雷曼兄弟任职期间担任董事总经理、及雷曼兄弟另类投资管理部门的首席投资官。加入雷曼兄弟之前，Weinstein先生在Larch Lane Advisors共同管理一只FOF基金和一只对冲基金种子基金。在此之前，他在SBC Warburg/O'Connor担任风险管理咨询服务主管。早年间Weinstein先生还曾在First Manhattan Consulting Group担任副总裁，并曾在摩根士丹利担任副经理。
-Weinstein先生获得美国宾夕法尼亚大学沃顿商学院工商管理硕士学位、以及美国布兰迪斯大学文学学士学位，目前他还在布兰迪斯大学国际商学院担任监事会成员。`,
-  `Kevin Chen先生自2021年3月起担任Currenc的董事。2020年8月起，陈先生在纳斯达克上市公司Edoc Acquisition Corporation（纳斯达克代码：ADOC）担任董事长兼首席执行官，该公司是特殊目的收购公司，专注于北美和亚太地区医疗保健及医疗保健产品服务提供商领域。陈先生自2019年2月起担任美国顶尖医疗保健房地产投资信托基金Flagship Healthcare Properties Fund所投资的开曼群岛独立公司Horizon Global Access Fund的董事会成员。
-自2018年1月起，陈先生担任纽约投资管理公司Horizon Financial的首席投资官兼首席经济学家，为投资美国医疗保健设施的客户提供咨询，该公司为全球客户提供跨境解决方案，在美国医疗保健设施投资领域尤为突出。此外，陈先生目前在ACM Macro LLC任职经理，自2017年6月起担任此职务，该公司是Horizon Financial Advisors LLC的注册投资顾问和关联实体。2013年至2017年间，陈先生在几家未在美国金融业监管局（FINRA）注册的投资公司管理投资组合，于2017年1月至2017年6月担任海银资本Hywin Capital Management, LLC的首席战略官，并于2013年8月至2017年1月担任Three Mountain Capital Management LP的首席投资官。
-陈先生在投资管理领域，特别是医疗保健设施方面，拥有丰富的经验和广泛的人脉。在其广泛的商业经历中，陈先生曾先后担任诸多要职，包括中国绝对收益投资管理协会联合创始人兼副会长、摩根士丹利资产配置总监（2004年8月至2008年8月）、以及中国国家开发银行经理（1998年9月至2000年8月）。陈先生曾在哈佛大学、福特汉姆大学、佩斯大学和西班牙IESE商学院任教。他曾是纽约大学全球事务理学硕士专业兼职咨询委员会成员及私营部门专业临时负责人，自2012年起担任该校全球事务中心兼职教授。
-陈先生获得瑞士洛桑大学金融资产管理中心金融学博士学位、荷兰蒂尔堡大学经济研究中心MBA学位、以及中国人民大学经济学学士学位。`,
+  `Steven Tse Kwong Yung 先生自2026年12月13日起担任 Currenc 独立董事。Yung 先生是一位资深国际企业管理人员，在亚洲及美国的消费品、媒体、市场营销及科技行业拥有逾四十年的领导及管理经验。目前担任 Fiji Water Investment Ltd. 首席执行官。
+Yung 先生曾担任香港上市动画公司意马国际控股有限公司（Imagi International Holdings Limited）首席执行官，期间主导与华特迪士尼公司等国际知名影视制作公司的战略合作。他亦曾担任 Clear Media Limited 主席，并领导该公司完成首次公开募股，以及担任信和置业集团总经理兼主席办公室主管。其过往管理职务还包括 Nielsen Media International 总裁，负责美国以外的业务运营；尼尔森韩国、台湾、香港及中国内地董事总经理；以及 Jardine DFI 董事，负责包括7-Eleven及惠康在内的主要零售品牌的采购、商品管理及市场营销。
+在其职业生涯早期，Yung 先生曾在可口可乐公司担任多个区域高级市场营销管理职务，并成为首位在美国亚特兰大全球总部领导全球市场营销服务部门的亚洲高管，与国际奥林匹克委员会、NBA、迪士尼、NFL及麦当劳等国际合作伙伴开展合作。他的职业生涯始于广播传媒行业及麦肯国际广告公司。Yung 先生亦积极参与慈善及公益事业，并担任包括国际小母牛组织（Heifer International）在内的多个非营利组织的董事。`,
+  `Giordano Zizzi 先生自2026年12月13日起担任 Currenc 独立董事。Zizzi 先生是一位资深国际企业管理人员及企业家，在欧洲、亚洲及其他国际市场拥有逾二十年的国际贸易、跨境业务发展及消费品牌拓展经验。
+Zizzi 先生现任 Shanghai Italian Luxury Products Business Management Co., Ltd. 联合创始人兼首席执行官。该公司为 Giolitti 品牌的独家授权运营商，并负责开发 Giolitti Roma 1900 及 GioGio Italian Restaurant Lounge Bar 餐饮品牌项目。他此前曾担任 Beijing Venas Vinus Co., Ltd. 首席执行官，专注于欧洲高端葡萄酒在中国市场的进口及分销业务。
+在其职业生涯中，Zizzi 先生曾为多家企业、机构及基金会提供国际市场准入、品牌授权、合资合作及战略业务发展方面的咨询服务。Zizzi 先生在推动欧洲与亚洲之间的跨境商业合作、投资项目及机构合作方面拥有丰富经验。
+Zizzi 先生拥有意大利罗马第一大学（Sapienza University of Rome）东方研究文学硕士学位，专攻经济学，并曾于北京大学担任交换学生。他精通意大利语、中文及英语。`,
   `Wan Lung Eng 拥有超过20年的财务、投资及企业管理经验，曾担任企业首席财务官、投资银行家及私募股权投资专家，在跨行业财务战略、并购、资本市场及业务拓展领域具有丰富经验。
 加入本公司前，他曾担任全球医疗服务机构VitalCheck Wellness的首席财务官，全面负责财务战略、规划、税务、资金管理、会计和财务报告等工作。此前，他在生物科技公司Teclison担任首席财务官，主导公司首轮机构融资及美股IPO筹备工作，包括美国证券交易委员会（SEC）申报。
 更早之前，Wan Lung Eng曾领导伦敦上市公司Spectral MD完成IPO，并通过组织重组、定价优化、产品多元化和国际扩张，推动公司估值增长3.8倍。他还担任过Immersive Artistry的财务副总裁，负责战略规划及融资。
@@ -51,8 +51,8 @@ export const chineseProfiles = profiles.map((p, i) => ({
   role: [
     '首席执行官',
     '董事',
-    '董事',
-    '董事',
+    '独立董事',
+    '独立董事',
     '首席财务官',
     '创投合伙人（Web3 / AI / RWA / 代币化）',
   ][i],

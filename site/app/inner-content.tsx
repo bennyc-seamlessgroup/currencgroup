@@ -160,11 +160,15 @@ function Profiles({
         return (
           <article className="leader-card" key={p.name}>
             <div className="leader-portrait">
-              <img
-                src={sitePath('/assets/' + portrait)}
-                alt={p.name}
-                loading="lazy"
-              />
+              {portrait ? (
+                <img
+                  src={sitePath('/assets/' + portrait)}
+                  alt={p.name}
+                  loading="lazy"
+                />
+              ) : (
+                <div className="leader-portrait-empty" aria-hidden="true" />
+              )}
             </div>
             <div className="leader-copy">
               <h2>{p.name}</h2>
