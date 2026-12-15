@@ -19,7 +19,7 @@ Mr. Ng has also served as a career officer in the Singapore Armed Forces (SAF). 
   {
     name: 'Steven Tse Kwong Yung',
     role: 'Independent Director',
-    image: '',
+    image: 'Steven-Tse-Backup-Board.jpg',
     bio: `Steven Tse Kwong Yung has served as an Independent Director of Currenc since December 13, 2026. Mr. Yung is an international business executive with more than four decades of leadership experience across consumer, media, marketing and technology businesses in Asia and the United States. He is currently the Chief Executive Officer of Fiji Water Investment Ltd.
 Mr. Yung previously served as Chief Executive Officer of Imagi International Holdings Limited, a Hong Kong-listed animation company, where he led strategic partnerships with global studios, including The Walt Disney Company. He also served as Chairman of Clear Media Limited, where he led its initial public offering, and as General Manager and Head of the Office of the Chairman of Sino Land Group. His previous executive roles include President of Nielsen Media International, overseeing operations outside the United States, Managing Director of Nielsen in Korea, Taiwan, Hong Kong and China, and Director of Jardine DFI, where he was responsible for buying, merchandising and marketing for major retail brands, including 7-Eleven and Wellcome.
 Earlier in his career, Mr. Yung held senior regional marketing leadership positions at The Coca-Cola Company and became the first Asian executive to lead its global marketing services organization at its headquarters in Atlanta, working with international partners including the International Olympic Committee, the NBA, Disney, the NFL and McDonald’s. He began his career in broadcasting and at McCann Erickson International. Mr. Yung is also actively involved in philanthropic initiatives and serves on the boards of several non-profit organizations, including Heifer International.`,
@@ -27,7 +27,7 @@ Earlier in his career, Mr. Yung held senior regional marketing leadership positi
   {
     name: 'Giordano Zizzi',
     role: 'Independent Director',
-    image: '',
+    image: 'Giordano-Zizzi-Backup-Board.jpg',
     bio: `Giordano Zizzi has served as an Independent Director of Currenc since December 13, 2026. Mr. Zizzi is an international business executive and entrepreneur with more than twenty years of experience in international trade, cross-border business development and consumer-brand expansion across Europe, Asia and other international markets.
 He is the co-founder and Chief Executive Officer of Shanghai Italian Luxury Products Business Management Co., Ltd., the exclusive licensee of the Giolitti brand and the developer of the Giolitti Roma 1900 and GioGio Italian Restaurant Lounge Bar concepts. He previously served as Chief Executive Officer of Beijing Venas Vinus Co., Ltd., specializing in the import and distribution of premium European wines in China.
 Throughout his career, Mr. Zizzi has advised enterprises, institutions and foundations on international market entry, licensing, joint ventures and strategic business development. He has extensive experience facilitating cross-border commercial partnerships, investment projects and institutional cooperation between Europe and Asia.
