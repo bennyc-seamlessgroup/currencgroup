@@ -12,13 +12,13 @@ const openTraderQuote =
     JSON.stringify({
       widget: 'quote',
       symbol: 'NASDAQ:CURR',
-      theme: 'light',
+      theme: 'dark',
       colors: {
-        background: '#b9d9e6',
-        text: '#193742',
-        accent: '#193742',
-        up: '#13583c',
-        down: '#8b2838',
+        background: '#0b1f2c',
+        text: '#f3fbff',
+        accent: '#a2eade',
+        up: '#8ee7b8',
+        down: '#ffa9b4',
       },
     }),
   );
@@ -28,10 +28,10 @@ function HomeQuote({ zh }: { zh: boolean }) {
 
   return (
     <div className="home-quote">
+      <p className="home-quote-symbol">NASDAQ: CURR</p>
       <div className="home-quote-widget">
         <div className="home-quote-fallback" aria-hidden="true">
-          <span>NASDAQ: CURR</span>
-          <span>{unavailable}</span>
+          {unavailable}
         </div>
         <iframe
           src={openTraderQuote}
@@ -66,6 +66,12 @@ export function Home({ zh = false }: { zh?: boolean }) {
       <Header zh={zh} />
       <main className="home-page" id="main" lang={zh ? 'zh-Hans' : 'en'}>
         <section className="hero">
+          <img
+            className="home-hero-media"
+            src={sitePath('/assets/CURRENC-Cross-Border-Hero.jpg')}
+            alt=""
+            fetchPriority="high"
+          />
           <div className="wrap hero-inner">
             <div className="hero-copy">
               <h1>
@@ -89,14 +95,7 @@ export function Home({ zh = false }: { zh?: boolean }) {
                   : 'A fintech pioneer in digital remittance and an emerging provider of AI-assisted financial solutions'}
               </p>
             </div>
-            <div className="home-hero-media" aria-hidden="true">
-              <img src={sitePath('/assets/stock-manhattan-blue-hour.jpg')} alt="" fetchPriority="high" />
-            </div>
-          </div>
-          <div className="home-market">
-            <div className="wrap">
-              <HomeQuote zh={zh} />
-            </div>
+            <HomeQuote zh={zh} />
           </div>
         </section>
         <section className="wrap overview section">
