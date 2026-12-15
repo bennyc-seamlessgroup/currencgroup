@@ -57,31 +57,14 @@
 .home-quote-heading {
   grid-column: 1 / -1;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 12px;
-}
-.home-quote-company {
-  color: #f3fbff;
-  font-size: 1rem;
-  font-weight: 600;
+  align-items: center;
+  gap: 10px;
 }
 .home-quote-symbol {
   color: #c4e6ed;
   font-size: .75rem;
   font-weight: 600;
-  letter-spacing: .05em;
-}
-.home-quote-row {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 10px;
-  align-items: center;
-  padding-inline-start: 4px;
-  background: #0b1f2c;
-  border-radius: 10px;
+  letter-spacing: .08em;
 }
 .home-quote-icon {
   display: grid;
@@ -94,9 +77,11 @@
 }
 .home-quote-icon img { width: auto; height: 19px; }
 .home-quote-widget {
+  grid-column: 1 / -1;
   container: home-quote / inline-size;
   position: relative;
   min-width: 0;
+  background: #0b1f2c;
 }
 .home-quote-widget iframe {
   /* Keep the whole vendor widget visible at every scale. */
@@ -104,15 +89,17 @@
   position: relative;
   display: block;
   width: calc(100% / var(--quote-scale));
-  height: 56px;
-  margin-bottom: calc(56px * (var(--quote-scale) - 1));
+  height: 52px;
+  margin-bottom: calc(52px * (var(--quote-scale) - 1));
   border: 0;
   transform: scale(var(--quote-scale));
   transform-origin: top left;
 }
 .home-quote-widget:focus-within { outline: 2px solid #a2eade; outline-offset: 3px; }
-@container home-quote (min-width: 340px) { .home-quote-widget iframe { --quote-scale: 1.25; } }
-@container home-quote (min-width: 440px) { .home-quote-widget iframe { --quote-scale: 1.5; } }
+@container home-quote (min-width: 275px) { .home-quote-widget iframe { --quote-scale: 1.13; } }
+@container home-quote (min-width: 360px) { .home-quote-widget iframe { --quote-scale: 1.35; } }
+@container home-quote (min-width: 445px) { .home-quote-widget iframe { --quote-scale: 1.5; } }
+@container home-quote (min-width: 520px) { .home-quote-widget iframe { --quote-scale: 1.7; } }
 .home-quote-fallback {
   position: absolute;
   inset: 0;
