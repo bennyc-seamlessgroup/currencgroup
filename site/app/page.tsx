@@ -5,14 +5,14 @@ import { companies } from '@/data/navigation';
 import news from '@/data/news.json';
 import './home.css';
 
-// OpenTrader's ticker tape supports a static vertical layout and hiding issuer logos.
+// The horizontal ticker shows the symbol and quote without the instrument name.
 const openTraderQuote =
   'https://demo.opentrader.markets/?view=embed#' +
   encodeURIComponent(
     JSON.stringify({
       widget: 'ticker-tape',
       symbols: ['NASDAQ:CURR'],
-      direction: 'vertical',
+      direction: 'horizontal',
       hideLogos: true,
       theme: 'dark',
       colors: {

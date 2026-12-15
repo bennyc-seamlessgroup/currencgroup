@@ -84,7 +84,7 @@
   background: #0b1f2c;
 }
 .home-quote-widget iframe {
-  /* Keep the whole vendor widget visible at every scale. */
+  /* Leave space for a full quote at narrow widths. */
   --quote-scale: 1;
   position: relative;
   display: block;
@@ -96,9 +96,8 @@
   transform-origin: top left;
 }
 .home-quote-widget:focus-within { outline: 2px solid #a2eade; outline-offset: 3px; }
-@container home-quote (min-width: 275px) { .home-quote-widget iframe { --quote-scale: 1.13; } }
-@container home-quote (min-width: 360px) { .home-quote-widget iframe { --quote-scale: 1.35; } }
-@container home-quote (min-width: 445px) { .home-quote-widget iframe { --quote-scale: 1.5; } }
+@container home-quote (min-width: 310px) { .home-quote-widget iframe { --quote-scale: 1.15; } }
+@container home-quote (min-width: 420px) { .home-quote-widget iframe { --quote-scale: 1.4; } }
 @container home-quote (min-width: 520px) { .home-quote-widget iframe { --quote-scale: 1.7; } }
 .home-quote-fallback {
   position: absolute;
