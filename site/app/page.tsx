@@ -28,7 +28,10 @@ function HomeQuote({ zh }: { zh: boolean }) {
 
   return (
     <div className="home-quote">
-      <p className="home-quote-symbol">NASDAQ: CURR</p>
+      <div className="home-quote-heading">
+        <img src={sitePath('/assets/logo.svg')} alt="CURRENC Group" />
+        <span className="home-quote-symbol">NASDAQ: CURR</span>
+      </div>
       <div className="home-quote-widget">
         <div className="home-quote-fallback" aria-hidden="true">
           {unavailable}

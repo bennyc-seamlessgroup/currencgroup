@@ -54,9 +54,20 @@
   backdrop-filter: blur(12px);
   box-shadow: 0 20px 52px rgba(3, 15, 26, .32);
 }
-.home-quote-symbol {
+.home-quote-heading {
   grid-column: 1 / -1;
-  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.home-quote-heading img {
+  display: block;
+  width: clamp(108px, 11vw, 150px);
+  height: auto;
+}
+.home-quote-symbol {
   color: #c4e6ed;
   font-size: .875rem;
   font-weight: 600;
