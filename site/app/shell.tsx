@@ -288,11 +288,9 @@ export function Footer({ zh = false }: { zh?: boolean }) {
             Information Request Form
           </a>
           <a
-            href="https://www.currencgroup.com/tokenization"
-            target="_blank"
-            rel="noreferrer"
+            href={sitePath(zh ? '/tokenization-sc' : '/tokenization')}
           >
-            Share Tokenization <ArrowUpRight size={14} />
+            {zh ? '股份代币化' : 'Share Tokenization'} <ArrowUpRight size={14} />
           </a>
         </div>
         <div>

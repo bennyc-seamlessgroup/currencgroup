@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>如何转移至 Continental - DRS 指南</title>
+    <link rel="stylesheet" href="../assets/tokenization/drs.css">
+</head>
+<body class="p-4 sm:p-6 md:p-12 drs-page">
+
+    <div class="max-w-4xl mx-auto">
+        <nav class="migration-nav">
+            <a href="../tokenization-sc/">返回代币化页面</a>
+            <a class="migration-switch" href="../continental-instruction/" lang="en">English</a>
+        </nav>
+        <!-- Header -->
+        <header class="bg-white rounded-t-xl p-6 sm:p-8 md:p-10 border-x border-t border-gray-100 shadow-sm text-center">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#003366] mb-4 leading-tight">
+                直接登记系统（DRS）转移指南
+            </h1>
+            <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base">
+                按照以下步骤，将您的 CURR 股票从券商转移至
+                <a href="https://continentalstock.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold inline">
+                    Continental Stock Transfer & Trust
+                </a>
+                ，即我们的官方过户代理机构。
+            </p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="bg-white border-x border-gray-100 shadow-sm overflow-hidden">
+            <div class="p-6 sm:p-8 md:p-12 space-y-10 sm:space-y-12">
+
+                <!-- Step 1 -->
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                    <div class="step-number">1</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg sm:text-xl font-bold text-[#003366] mb-3">
+                            向您的券商提交转移申请
+                        </h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">
+                            联系您的券商，并要求将您的 CURR 股票通过直接登记系统（DRS）转移至 Continental Stock Transfer & Trust。
+                        </p>
+                        <p class="text-gray-600 mb-6 text-sm sm:text-base">
+                            使用下方的消息生成器，创建一份可直接发送给券商的申请文本。本页面不会提交任何内容，仅帮助您准备发送给券商的消息。
+                        </p>
+
+                        <!-- Existing account -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold text-[#003366] mb-3">
+                                您是否已有 Continental 账户？
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="radio-card flex items-center">
+                                    <input type="radio" name="existingAccount" value="no" checked>
+                                    <span class="text-sm text-gray-700 font-medium">没有，我是新用户</span>
+                                </label>
+                                <label class="radio-card flex items-center">
+                                    <input type="radio" name="existingAccount" value="yes">
+                                    <span class="text-sm text-gray-700 font-medium">有，我已经有账户</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Existing user note only -->
+                        <div id="existingUserNote" class="bg-slate-50 border border-slate-200 p-4 rounded-xl mb-6 hidden-section">
+                            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                请确保您的姓名和地址与 Continental 账户资料完全一致。
+                            </p>
+                        </div>
+
+                        <!-- Form -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div id="rplWrapper" class="sm:col-span-2 hidden-section">
+                                <label for="rplNumber" class="block text-sm font-medium text-gray-700 mb-2">Continental 账户号码</label>
+                                <input id="rplNumber" type="text" autocomplete="off" class="form-input" placeholder="请输入您的账户号码">
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label for="fullName" class="block text-sm font-medium text-gray-700 mb-2">法定全名 / 公司名称</label>
+                                <input id="fullName" type="text" autocomplete="off" class="form-input" placeholder="请输入您的姓名 / 公司名称">
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label for="address" class="block text-sm font-medium text-gray-700 mb-2">住宅地址 / 公司地址</label>
+                                <input id="address" type="text" autocomplete="off" class="form-input" placeholder="请输入您的地址">
+                            </div>
+
+                            <div>
+                                <label for="taxId" class="block text-sm font-medium text-gray-700 mb-2">
+                                    税务 / 证件编号
+                                    <span class="info-wrap" id="taxInfoWrap">
+                                        <button type="button" class="info-btn" id="taxInfoBtn" aria-expanded="false" aria-controls="taxInfoTooltip" aria-label="关于可接受证件编号的更多信息">
+                                            i
+                                        </button>
+                                        <div class="info-tooltip" id="taxInfoTooltip">
+                                            税号是您所在国家或地区用于税务用途的识别号码。例如：美国 – TIN/EIN，加拿大 – BN，英国 – UTR，西班牙 – NIF，香港 – BRN/HKID。请向您当地的税务机关确认适用的税务编号。
+                                        </div>
+                                    </span>
+                                </label>
+                                <input id="taxId" type="text" autocomplete="off" class="form-input" placeholder="例如：SSN 或 HKID">
+                            </div>
+
+                            <div>
+                                <label for="shares" class="block text-sm font-medium text-gray-700 mb-2">拟转移的 CURR 股票数量</label>
+                                <input id="shares" type="text" class="form-input" placeholder="请输入股票数量">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                    <div class="step-number">2</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg sm:text-xl font-bold text-[#003366] mb-3">
+                            生成并发送给券商的消息
+                        </h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">
+                            请查看以下消息内容。您可以直接复制，或通过电子邮件发送给您的券商。
+                        </p>
+
+                        <div class="script-box p-4 sm:p-5 rounded-xl">
+                            <textarea id="generatedMessage" aria-label="券商申请消息" class="form-textarea min-h-[320px] text-sm leading-relaxed bg-transparent border-0 p-0 focus:ring-0 focus:border-0" readonly></textarea>
+                        </div>
+
+                        <div class="mt-4 flex flex-col sm:flex-row gap-3">
+                            <button id="copyMessage" type="button" class="btn-copy bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg text-sm font-medium w-full sm:w-auto">
+                                <i aria-hidden="true" class="far fa-copy mr-2"></i> 复制消息
+                            </button>
+
+                            <button id="emailBroker" type="button" class="btn-email bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg text-sm font-medium w-full sm:w-auto">
+                                <i aria-hidden="true" class="far fa-envelope mr-2"></i> 电邮给券商
+                            </button>
+                        </div>
+
+                        <p id="copyFeedback" role="status" data-copy-error="复制失败，请手动复制消息内容。" class="text-xs text-green-600 mt-3 opacity-0 transition-opacity">
+                            消息已复制到剪贴板！
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                    <div class="step-number">3</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg sm:text-xl font-bold text-[#003366] mb-3">
+                            券商完成转移
+                        </h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">
+                            您的券商将通过标准 DRS 系统提交转移申请，并把您的股票转移至公司的过户代理机构 Continental。
+                        </p>
+
+                        <h4 class="font-bold text-[#003366] mb-2 text-sm sm:text-base">接下来会发生什么</h4>
+                        <ul class="step-list space-y-3 mb-6">
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>您的股票将以您的名义登记。</span>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>您将通过邮寄方式收到 DRS 对账单。</span>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>对账单上会显示您的 Continental 账户号码和持股数量。</span>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>之后您可以登录 <a href="https://lsp.continentalstock.com/hlogin" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">ContinentaLink</a> 查看您的持股情况。</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                    <div class="step-number">4</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg sm:text-xl font-bold text-[#003366] mb-3">
+                            前往 Securitize
+                        </h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">
+                            一旦您取得 Continental 账户号码，即可继续下一步，在 Securitize 创建账户。
+                        </p>
+
+                        <ul class="step-list space-y-3 mb-6">
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>创建您的 Securitize 账户。</span>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>完成身份验证（KYC）。</span>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>按照开户注册流程填写，并输入您要代币化的股票数量。</span>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>通过 Currenc Securitize 门户提交申请。</span>
+                            </li>
+                        </ul>
+
+                        <a href="https://currenc.securitize.io/" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg text-sm font-medium">
+                            前往 Currenc Securitize 门户
+                            <i aria-hidden="true" class="fas fa-chevron-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- FAQ -->
+        <section class="bg-white border-x border-gray-100 shadow-sm">
+            <div class="p-6 sm:p-8 md:p-12 border-t border-gray-100">
+                <h3 class="text-xl sm:text-2xl font-bold text-[#003366] mb-6">常见问题</h3>
+
+                <div class="space-y-3">
+
+                    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+                        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+                            <span>什么是代币化？安全吗？</span>
+                            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+                        </summary>
+                        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+                            代币化是指将 CURR 股票在区块链上进行数字化表示，同时仍然对应相同的基础股权。代币化后的股票拥有相同的权利，使用相同的代码（Ticker）和 CUSIP，并遵循现有市场规则。该流程基于美国证券法律及符合 SEC 监管框架，确保投资者保护、信息披露及结算标准不变。
+                        </div>
+                    </details>
+
+                    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+                        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+                            <span>代币化股票是否与普通股票拥有相同权利？</span>
+                            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+                        </summary>
+                        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+                            是的。代币化股票旨在代表相同的基础股权，因此在经济权益和所有权敞口方面，与传统股票一致。
+                        </div>
+                    </details>
+
+                    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+                        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+                            <span>这是否代表我的股票会变成加密货币？</span>
+                            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+                        </summary>
+                        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+                            不会。您的股票仍然是真实股权。代币化只是通过区块链基础设施提供一种数字化表示形式，并不会改变其底层资产本质。
+                        </div>
+                    </details>
+
+                    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+                        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+                            <span>代币化股票可在哪里交易？</span>
+                            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+                        </summary>
+                        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+                            代币化股票预计可通过数字资产平台进行交易，包括中心化交易所（CEX）以及基于区块链的流动性协议，例如 AMM。
+                        </div>
+                    </details>
+
+                    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+                        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+                            <span>什么是 DRS？</span>
+                            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+                        </summary>
+                        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+                            DRS（直接登记系统）可让您的股票直接以您的名义登记在过户代理机构名下，而不是通过券商代持。
+                        </div>
+                    </details>
+
+                    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+                        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+                            <span>转移需要多长时间？</span>
+                            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+                        </summary>
+                        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+                            处理时间取决于您的券商。一般来说，转移可能需要数天完成，而新账户对账单通常会在 2–3 周内邮寄送达。
+                        </div>
+                    </details>
+
+                    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+                        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+                            <span>是否会产生任何费用？</span>
+                            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+                        </summary>
+                        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+                            部分券商可能会对 DRS 转移收取费用。提交申请前，请先向您的券商确认相关收费详情。
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-100 rounded-b-xl p-6 sm:p-8 border-x border-b border-gray-200">
+            <h4 class="font-bold text-gray-700 mb-4 uppercase text-[10px] sm:text-xs tracking-widest">
+                重要提示
+            </h4>
+            <ul class="space-y-3">
+                <li class="text-xs sm:text-sm text-gray-600 flex items-start">
+                    <i aria-hidden="true" class="fas fa-info-circle mr-3 text-gray-400 mt-0.5"></i>
+                    <span>并非所有券商都支持 DRS 转移。</span>
+                </li>
+                <li class="text-xs sm:text-sm text-gray-600 flex items-start">
+                    <i aria-hidden="true" class="fas fa-info-circle mr-3 text-gray-400 mt-0.5"></i>
+                    <span>您的券商可能会收取转移费用。</span>
+                </li>
+                <li class="text-xs sm:text-sm text-gray-600 flex items-start">
+                    <i aria-hidden="true" class="fas fa-info-circle mr-3 text-gray-400 mt-0.5"></i>
+                    <span>股票必须完成交收后方可转移。</span>
+                </li>
+            </ul>
+        </footer>
+
+        <div class="mt-8 px-4 text-center text-[10px] sm:text-xs text-gray-400 leading-relaxed">
+            <p>
+                Continental Stock Transfer & Trust 和 Securitize, Inc. 均为 Currenc Group 的独立合作伙伴。提交申请前，请先向您的金融机构确认所有转移条款。
+            </p>
+        </div>
+    </div>
+
+    <script src="../assets/tokenization/drs.js" defer></script>
+
+</body>
+</html>

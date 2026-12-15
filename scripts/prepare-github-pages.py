@@ -48,7 +48,7 @@ for css in root.rglob('*.css'):
         raise SystemExit(f'Unprefixed asset in {css}')
 # GitHub Pages serves directory index pages at clean URLs such as /currencgroup/news/.
 for page in pages:
-    if page.parent == root and page.name in ('index.html', '404.html'):
+    if page.name == 'index.html' or page == root / '404.html':
         continue
     target = page.with_suffix('') / 'index.html'
     target.parent.mkdir(parents=True, exist_ok=True)

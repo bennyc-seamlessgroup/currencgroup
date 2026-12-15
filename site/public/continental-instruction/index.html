@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Transfer to Continental - DRS Guide</title>
+    <link rel="stylesheet" href="../assets/tokenization/drs.css">
+</head>
+<body class="p-4 sm:p-6 md:p-12 drs-page">
+
+    <div class="max-w-4xl mx-auto">
+        <nav class="migration-nav">
+            <a href="../tokenization/">Back to tokenization</a>
+            <a class="migration-switch" href="../continental-instruction-sc/" lang="zh-Hans">简体中文</a>
+        </nav>
+        <!-- Header -->
+        <header class="bg-white rounded-t-xl p-6 sm:p-8 md:p-10 border-x border-t border-gray-100 shadow-sm text-center">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#003366] mb-4 leading-tight">
+                Direct Registration (DRS) Transfer Guide
+            </h1>
+            <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base">
+                Follow these steps to transfer your CURR shares from your broker to
+                <a href="https://continentalstock.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold inline">
+                    Continental Stock Transfer & Trust
+                </a>,
+                our official transfer agent.
+            </p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="bg-white border-x border-gray-100 shadow-sm overflow-hidden">
+            <div class="p-6 sm:p-8 md:p-12 space-y-10 sm:space-y-12">
+
+                <!-- Step 1 -->
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                    <div class="step-number">1</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg sm:text-xl font-bold text-[#003366] mb-3">
+                            Request a Transfer from Your Broker
+                        </h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">
+                            Contact your broker and request a Direct Registration (DRS) transfer to Continental Stock Transfer & Trust.
+                        </p>
+                        <p class="text-gray-600 mb-6 text-sm sm:text-base">
+                            Use the message generator below to create a ready-to-send request. This page does not submit anything — it only helps you prepare the message for your broker.
+                        </p>
+
+                        <!-- Existing account -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold text-[#003366] mb-3">
+                                Do you have an existing Continental account?
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="radio-card flex items-center">
+                                    <input type="radio" name="existingAccount" value="no" checked>
+                                    <span class="text-sm text-gray-700 font-medium">No, I am a new user</span>
+                                </label>
+                                <label class="radio-card flex items-center">
+                                    <input type="radio" name="existingAccount" value="yes">
+                                    <span class="text-sm text-gray-700 font-medium">Yes, I already have one</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Existing user note only -->
+                        <div id="existingUserNote" class="bg-slate-50 border border-slate-200 p-4 rounded-xl mb-6 hidden-section">
+                            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                Make sure your name and address match your Continental profile.
+                            </p>
+                        </div>
+
+                        <!-- Form -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div id="rplWrapper" class="sm:col-span-2 hidden-section">
+                                <label for="rplNumber" class="block text-sm font-medium text-gray-700 mb-2">Continental Account Number</label>
+                                <input id="rplNumber" type="text" autocomplete="off" class="form-input" placeholder="Enter your account number">
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label for="fullName" class="block text-sm font-medium text-gray-700 mb-2">Full Legal Name / Company Name</label>
+                                <input id="fullName" type="text" autocomplete="off" class="form-input" placeholder="Enter your name / company name">
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label for="address" class="block text-sm font-medium text-gray-700 mb-2">Residential Address / Company Address</label>
+                                <input id="address" type="text" autocomplete="off" class="form-input" placeholder="Enter your address">
+                            </div>
+
+                            <div>
+                                <label for="taxId" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Tax / Document ID
+                                    <span class="info-wrap" id="taxInfoWrap">
+                                        <button type="button" class="info-btn" id="taxInfoBtn" aria-expanded="false" aria-controls="taxInfoTooltip" aria-label="More information about acceptable document IDs">
+                                            i
+                                        </button>
+                                        <div class="info-tooltip" id="taxInfoTooltip">
+                                            Tax ID is an identification number used by your countries for tax purposes. Examples: United States – TIN/EIN, Canada – BN, United Kingdom – UTR, Spain – NIF, Hong Kong – BRN/HKID. Consult your local tax authority to confirm your Tax ID.
+                                        </div>
+                                    </span>
+                                </label>
+                                <input id="taxId" type="text" autocomplete="off" class="form-input" placeholder="e.g. SSN or HKID">
+                            </div>
+
+                            <div>
+                                <label for="shares" class="block text-sm font-medium text-gray-700 mb-2">CURR Shares to Transfer</label>
+                                <input id="shares" type="text" class="form-input" placeholder="Enter number of shares">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                    <div class="step-number">2</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg sm:text-xl font-bold text-[#003366] mb-3">
+                            Generate and Send Your Broker Message
+                        </h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">
+                            Review the message below. You can copy it or email it to your broker.
+                        </p>
+
+                        <div class="script-box p-4 sm:p-5 rounded-xl">
+                            <textarea id="generatedMessage" aria-label="Broker request message" class="form-textarea min-h-[320px] text-sm leading-relaxed bg-transparent border-0 p-0 focus:ring-0 focus:border-0" readonly></textarea>
+                        </div>
+
+                        <div class="mt-4 flex flex-col sm:flex-row gap-3">
+                            <button id="copyMessage" type="button" class="btn-copy bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg text-sm font-medium w-full sm:w-auto">
+                                <i aria-hidden="true" class="far fa-copy mr-2"></i> Copy Message
+                            </button>
+
+                            <button id="emailBroker" type="button" class="btn-email bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg text-sm font-medium w-full sm:w-auto">
+                                <i aria-hidden="true" class="far fa-envelope mr-2"></i> Email Broker
+                            </button>
+                        </div>
+
+                        <p id="copyFeedback" role="status" data-copy-error="Copy failed. Please copy the message manually." class="text-xs text-green-600 mt-3 opacity-0 transition-opacity">
+                            Message copied to clipboard!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                    <div class="step-number">3</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg sm:text-xl font-bold text-[#003366] mb-3">
+                            Broker Completes the Transfer
+                        </h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">
+                            Your broker will submit the transfer through the standard DRS system and move your shares to Continental, the company’s transfer agent.
+                        </p>
+
+                        <h4 class="font-bold text-[#003366] mb-2 text-sm sm:text-base">What happens next</h4>
+                        <ul class="step-list space-y-3 mb-6">
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>Your shares will be registered in your name.</span>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>You will receive a DRS statement by mail.</span>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>Your statement will show your Continental account number and share balance.</span>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>You can then log in to <a href="https://lsp.continentalstock.com/hlogin" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">ContinentaLink</a> to view your holdings.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                    <div class="step-number">4</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg sm:text-xl font-bold text-[#003366] mb-3">
+                            Continue to Securitize
+                        </h3>
+                        <p class="text-gray-600 mb-4 text-sm sm:text-base">
+                            Once you have your Continental account number, you can continue to the next step by creating your account on Securitize.
+                        </p>
+
+                        <ul class="step-list space-y-3 mb-6">
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>Create your Securitize account.</span>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>Complete identity verification (KYC).</span>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>Follow the onboarding flow and enter the number of shares to tokenize.</span>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="fas fa-check-circle"></i>
+                                <span>Submit your request through the Currenc Securitize portal.</span>
+                            </li>
+                        </ul>
+
+                        <a href="https://currenc.securitize.io/" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg text-sm font-medium">
+                            Go to Currenc Securitize Portal
+                            <i aria-hidden="true" class="fas fa-chevron-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- FAQ -->
+        <section class="bg-white border-x border-gray-100 shadow-sm">
+            <div class="p-6 sm:p-8 md:p-12 border-t border-gray-100">
+                <h3 class="text-xl sm:text-2xl font-bold text-[#003366] mb-6">Frequently Asked Questions</h3>
+
+                <div class="space-y-3">
+
+    <!-- Tokenization + Safety -->
+    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+            <span>What is tokenization, and how safe is it?</span>
+            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+        </summary>
+        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+            Tokenization allows CURR shares to be digitally represented on blockchain while remaining tied to the same underlying equity. Tokenized shares carry the same rights, use the same ticker and CUSIP, and follow existing market rules. Built within U.S. securities laws and SEC-aligned frameworks, the process maintains investor protection, reporting, and settlement standards.
+        </div>
+    </details>
+
+    <!-- Same rights -->
+    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+            <span>Do tokenized shares have the same rights as normal shares?</span>
+            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+        </summary>
+        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+            Yes. Tokenized shares are designed to represent the same underlying equity, meaning they carry the same economic rights and ownership exposure as traditional shares.
+        </div>
+    </details>
+
+    <!-- Blockchain confusion -->
+    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+            <span>Does this mean my shares become crypto?</span>
+            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+        </summary>
+        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+            No. Your shares remain real equity. Tokenization simply provides a digital representation on blockchain infrastructure — it does not change the underlying asset itself.
+        </div>
+    </details>
+
+    <!-- Trading -->
+    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+            <span>Where can tokenized shares be traded?</span>
+            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+        </summary>
+        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+            Tokenized shares are expected to be accessible through digital asset platforms, including centralized exchanges (CEX) and blockchain-based liquidity protocols such as AMMs.
+        </div>
+    </details>
+
+    <!-- DRS -->
+    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+            <span>What is DRS?</span>
+            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+        </summary>
+        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+            DRS (Direct Registration System) allows your shares to be registered directly in your name with the transfer agent, instead of being held through your broker.
+        </div>
+    </details>
+
+    <!-- Timeline -->
+    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+            <span>How long does the transfer take?</span>
+            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+        </summary>
+        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+            Timing depends on your broker. In general, transfers may take a few days to process, and new account statements are typically mailed within 2–3 weeks.
+        </div>
+    </details>
+
+    <!-- Fees -->
+    <details class="group border border-slate-200 rounded-xl bg-slate-50">
+        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between font-semibold text-[#003366]">
+            <span>Are there any fees?</span>
+            <i aria-hidden="true" class="fas fa-chevron-down text-sm transition-transform group-open:rotate-180"></i>
+        </summary>
+        <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+            Some brokers may charge a fee for DRS transfers. Please check with your broker for details before submitting your request.
+        </div>
+    </details>
+
+</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-100 rounded-b-xl p-6 sm:p-8 border-x border-b border-gray-200">
+            <h4 class="font-bold text-gray-700 mb-4 uppercase text-[10px] sm:text-xs tracking-widest">
+                Important Considerations
+            </h4>
+            <ul class="space-y-3">
+                <li class="text-xs sm:text-sm text-gray-600 flex items-start">
+                    <i aria-hidden="true" class="fas fa-info-circle mr-3 text-gray-400 mt-0.5"></i>
+                    <span>Not all brokers support DRS transfers.</span>
+                </li>
+                <li class="text-xs sm:text-sm text-gray-600 flex items-start">
+                    <i aria-hidden="true" class="fas fa-info-circle mr-3 text-gray-400 mt-0.5"></i>
+                    <span>Your broker may charge a transfer fee.</span>
+                </li>
+                <li class="text-xs sm:text-sm text-gray-600 flex items-start">
+                    <i aria-hidden="true" class="fas fa-info-circle mr-3 text-gray-400 mt-0.5"></i>
+                    <span>Shares must be fully settled before transfer.</span>
+                </li>
+            </ul>
+        </footer>
+
+        <div class="mt-8 px-4 text-center text-[10px] sm:text-xs text-gray-400 leading-relaxed">
+            <p>
+                Continental Stock Transfer & Trust and Securitize, Inc. are independent partners of Currenc Group. Please review all transfer terms with your financial institution before submitting your request.
+            </p>
+        </div>
+    </div>
+
+    <script src="../assets/tokenization/drs.js" defer></script>
+
+</body>
+</html>

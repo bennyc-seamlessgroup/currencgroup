@@ -197,9 +197,7 @@ export function Home({ zh = false }: { zh?: boolean }) {
           </div>
           <a
             className="button dark"
-            href="https://www.currencgroup.com/tokenization"
-            target="_blank"
-            rel="noreferrer"
+            href={sitePath(zh ? '/tokenization-sc' : '/tokenization')}
           >
             {zh ? '查看代币化详情' : 'View Tokenization Details'}{' '}
             <ArrowUpRight size={18} />
