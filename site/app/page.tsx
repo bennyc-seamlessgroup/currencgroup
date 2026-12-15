@@ -14,6 +14,7 @@ const quoteWidgetSrc = (zh: boolean) => `<!doctype html>
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://www.quotelinks.com/widgets/stockcard.js; style-src 'unsafe-inline'; connect-src https://widgets.quotelinks.com; img-src https://www.quotelinks.com; base-uri 'none'; form-action 'none'">
   <style>
     body { margin: 0; color: #e4f1f6; font: 16px/1.5 system-ui, sans-serif; }
+    .ql-stockcard { margin: 0; }
     a { color: #b0d7e6; }
   </style>
 </head>
